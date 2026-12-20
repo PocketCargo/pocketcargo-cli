@@ -27,7 +27,7 @@
   "scripts": {
     "start": "node ./src/index.js",
     "lint": "node --check ./src/index.js",
-    "test": "node --test 'src/**/*.test.js'"
+    "test": "node --test"
   },
   "dependencies": {
     "commander": "^14.0.1"
