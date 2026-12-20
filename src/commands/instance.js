@@ -697,6 +697,31 @@ export function registerInstanceCommands(program) {
     });
 
   versions
+    .command('image')
+    .description('Stage the instance image into the current draft version')
+    .option('-i, --instance <idOrName>', 'Instance id or name, optional if exactly one instance exists')
+    .option('--image-id <id>', 'Custom image catalog entry id')
+    .option('--default-image', 'Stage the installation default image')
+    .option('--use-current', 'Stage the current instance image settings')
+    .action(async (opts, cmd) => {
+      const client = createClient(getBaseUrl(cmd));
+      requireAuth(client);
+      const instanceId = await resolveInstanceId(client, opts.instance);
+      const choices = [Boolean(opts.useCurrent), Boolean(opts.defaultImage), opts.imageId !== undefined].filter(Boolean).length;
+      if (choices !== 1) {
+        throw new Error('Provide exactly one of --use-current, --default-image, or --image-id <id>');
+      }
+      const body = opts.useCurrent
+        ? { use_current: true }
+        : { image_id: opts.defaultImage ? '' : String(opts.imageId || '').trim() };
+      const out = await client.send(`/api/instances/${encodeURIComponent(instanceId)}/versions/draft/image`, {
+        method: 'PUT',
+        body
+      });
+      printJson({ ok: true, action: 'image', ...out });
+    });
+
+  versions
     .command('submit')
     .description('Submit a draft version (validate/sync only; no deploy)')
     .option('-i, --instance <idOrName>', 'Instance id or name, optional if exactly one instance exists')

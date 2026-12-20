@@ -129,3 +129,16 @@ test('settings and images groups are registered', () => {
     assert.ok(subcommandNames(images).includes(expected), `images has ${expected}`);
   }
 });
+
+test('instance versions registers image staging command', () => {
+  const prog = buildProgram();
+  const instance = prog.commands.find((c) => c.name() === 'instance');
+  const versions = instance.commands.find((c) => c.name() === 'versions');
+  const names = subcommandNames(versions);
+  assert.ok(names.includes('image'), `instance versions has image, got: ${names}`);
+  const image = versions.commands.find((c) => c.name() === 'image');
+  const opts = image.options.map((o) => o.long);
+  for (const expected of ['--image-id', '--default-image', '--use-current']) {
+    assert.ok(opts.includes(expected), `instance versions image has ${expected}, got: ${opts}`);
+  }
+});

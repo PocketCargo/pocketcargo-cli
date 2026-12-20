@@ -112,6 +112,8 @@ pccli instance domain set --instance <instance_id_or_name> --cert-mode origin \
   --origin-cert-file cert.pem --origin-key-file key.pem
 pccli instance domain set --instance <instance_id_or_name> --clear-origin-cert
 pccli instance domain clear --instance <instance_id_or_name>
+pccli instance versions image --instance <instance_id_or_name> --use-current
+pccli instance versions publish --instance <instance_id_or_name>
 pccli instance logs --instance <instance_id_or_name> --tail 200
 pccli instance logs --instance <instance_id_or_name> --follow --poll-interval-ms 2000
 pccli instance restore --instance <instance_id_or_name> --backup <backup_id>
