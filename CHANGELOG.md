@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Added
+
+- `instance versions image` command for staging the current, default, or
+  catalog image into a draft release before the first publish.
+
 ## [0.1.1] - 2026-12-20
 
 ### Fixed
