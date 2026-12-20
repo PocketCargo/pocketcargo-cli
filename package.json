@@ -6,9 +6,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pocketcargo/pocketcargo-cli.git"
+    "url": "https://github.com/PocketCargo/pocketcargo-cli.git"
   },
-  "homepage": "https://github.com/pocketcargo/pocketcargo-cli#readme",
+  "homepage": "https://github.com/PocketCargo/pocketcargo-cli#readme",
   "keywords": ["pocketcargo", "pocketbase", "cli"],
   "engines": {
     "node": ">=20"
