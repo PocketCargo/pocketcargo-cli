@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No public release has been published yet.
+## [0.1.1] - 2026-12-20
+
+### Fixed
+
+- Use Node 20 compatible test discovery in package scripts.
+- Publish releases through npm trusted publishing (OIDC) with provenance.
+
+## [0.1.0] - 2026-12-20
 
 ### Added
 
