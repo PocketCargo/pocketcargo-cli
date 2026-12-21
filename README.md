@@ -63,6 +63,7 @@ pccli vps credentials <vps_id>
 pccli vps doctor --ip 1.2.3.4 --ssh-user pcops --ssh-key-file ~/.ssh/pcops --fingerprint SHA256:...
 pccli vps attach --name my-vps --ip 1.2.3.4 --ssh-user pcops --ssh-key-file ~/.ssh/pcops --fingerprint SHA256:...
 pccli vps retry-attach <vps_id>
+pccli vps sync-agent <vps_id>
 pccli vps delete <vps_id>
 ```
 
@@ -197,7 +198,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the development setup, commit conve
 
 ## License
 
-`pccli` is licensed under the MIT License. See [LICENSE](./LICENSE).
+`pccli` is licensed under the MIT License. See [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ## Community
 

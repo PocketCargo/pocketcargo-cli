@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `vps sync-agent` command to push current backup-agent settings, including a
+  rotated HMAC secret, to a running host without restarting instances.
+- `THIRD_PARTY_NOTICES.md` in the npm package with the bundled runtime
+  dependency (`commander`) license.
+
 ## [0.1.2] - 2026-12-20
 
 ### Added
