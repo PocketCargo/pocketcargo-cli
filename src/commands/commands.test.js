@@ -39,7 +39,7 @@ test('vps group registers host lifecycle and bootstrap commands', () => {
   const vps = prog.commands.find((c) => c.name() === 'vps');
   assert.ok(vps, 'vps command exists');
   const names = subcommandNames(vps);
-  for (const expected of ['list', 'get', 'create', 'bootstrap', 'credentials', 'doctor', 'attach', 'retry-attach', 'delete']) {
+  for (const expected of ['list', 'get', 'create', 'bootstrap', 'credentials', 'doctor', 'attach', 'retry-attach', 'sync-agent', 'delete']) {
     assert.ok(names.includes(expected), `vps has ${expected}, got: ${names}`);
   }
 });

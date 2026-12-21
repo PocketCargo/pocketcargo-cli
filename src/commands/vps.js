@@ -291,6 +291,19 @@ export function registerVpsCommands(program) {
     });
 
   vps
+    .command('sync-agent')
+    .description('Push current backup-agent settings (including HMAC secret) to a running host agent')
+    .argument('<vpsId>', 'VPS id')
+    .action(async (vpsId, _opts, cmd) => {
+      const client = createClient(getBaseUrl(cmd));
+      requireAuth(client);
+      const response = await client.send(`/api/vps/${encodeURIComponent(vpsId)}/sync-agent`, {
+        method: 'POST'
+      });
+      printJson(response);
+    });
+
+  vps
     .command('delete')
     .description('Delete one VPS')
     .argument('<vpsId>', 'VPS id')
